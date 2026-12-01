@@ -19,3 +19,19 @@ Open Duck Mini v2 robot.xml b23317a. Run from this folder with `<robot_dir>` = t
 Outputs (`table_b23317a.npz`, `permesh.npz`, `table_validate.npy`) were copied to
 gs://lj495412-bot-handoff-20261108/quack/atlas/projector_table_b23317a_20261124.tgz. That tgz is **NOT a backup**: the bucket
 has a 1-day delete rule. Durable copies are this branch (`atlas/projector-clearance`) and razer `~/quack-core/atlas/projector_envelope/`.
+
+## printclear_full.py (2026-12-01): printed head, no coarse-only cells
+
+Closes the 2026-12-01 review blocker: earlier runs (table.py, projbez.py, boxa_bezel.py) refined a node with all
+vertices only if its every-7th-vertex value was under 14 mm, and stage 3's m = 1.73 mm only covered refined cells.
+printclear_full.py computes every node with all vertices x 5 antenna poses (no skip), on print/head.stl + left_eye.stl +
+right_eye.stl (Open_Duck_Mini b23317a), for the coded HAL box (head.rs: neck +-15, pitch +-15, yaw +-50, roll -8..+5)
+and box A (neck 0..65, pitch -22.5..45, yaw -160..160, roll -8..+5). It then samples random poses inside each box
+(all cells, not only near ones) and reports the worst gap between the cell's corner minimum and the true value.
+Results: printclear_full.log; arrays: printclear_full_HAL.npz, printclear_full_A.npz.
+
+    python3 printclear_full.py <odm>/mini_bdx/robots/open_duck_mini_v2 <odm>/print --workers 7 --samples 20000
+
+projbez.py now loads meshes in load(odm_dir, print_dir) instead of reading sys.argv at import, so it can be imported;
+boxa_bezel.py calls P.load() and writes its npz next to the script. numpy and trimesh are pinned in requirements.txt.
+Antennas are checked at 5 discrete poses (0/0 and the four +-90 corners), not continuously.
