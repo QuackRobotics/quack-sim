@@ -1,0 +1,8 @@
+[HAL] box [(-15, 15), (-15, 15), (-50, 50), (-8, 5)] | 4116 nodes all-vertex x 5 antenna | 100s
+[HAL] worst node 16.05 mm at neck/pitch/yaw/roll (0.0, -15.0, -50.0, -10.0) part neck_right_sheet antennas (0, 0) | nodes < 5.73: 0 | PASS vs 5.73
+[HAL] bezel min 51.05 mm at (-15.0, -15.0, -30.0, -10.0)
+[HAL] 20000 in-cell samples | 599s | min true 16.05 mm | max (cell min - true) 0.00 mm at (-11.23, -14.04, 23.09, 0.92) (m used 1.73) | samples < 4.0 mm in passing cells: 0
+[A] box [(0, 65), (-22.5, 45), (-160, 160), (-8, 5)] | 54600 nodes all-vertex x 5 antenna | 1407s
+[A] worst node 14.70 mm at neck/pitch/yaw/roll (0.0, -25.0, 45.0, -10.0) part head antennas (0, 0) | nodes < 5.73: 0 | PASS vs 5.73
+[A] bezel min 42.75 mm at (0.0, -25.0, -20.0, -10.0)
+[A] 20000 in-cell samples | 528s | min true 16.05 mm | max (cell min - true) 0.00 mm at (30.47, 7.77, 99.5, -4.49) (m used 1.73) | samples < 4.0 mm in passing cells: 0

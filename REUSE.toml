@@ -14,3 +14,8 @@ SPDX-License-Identifier = "Apache-2.0"
 path = ["third_party/open_duck_mini_v2/SHA256SUMS"]
 SPDX-FileCopyrightText = "2026 Quack Robotics contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["tools/projector_clearance/**"]
+SPDX-FileCopyrightText = "2026 Quack Robotics contributors"
+SPDX-License-Identifier = "Apache-2.0"

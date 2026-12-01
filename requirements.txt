@@ -2,3 +2,5 @@
 mujoco==3.2.7
 numpy==2.1.3
 pytest
+# projector_clearance tools
+trimesh==5.2.2
